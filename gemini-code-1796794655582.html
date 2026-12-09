@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ボード線図の学習教材</title>
+
+<!-- 数式表示 -->
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']]
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #24476b;
+  --primary-sub: #315d82;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --soft-bg: #f4f7fa;
+  --border: #dce6f0;
+  --text: #2f3740;
+  --muted: #666;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.85;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+header {
+  background: linear-gradient(135deg, #1d3b59, var(--primary));
+  color: #fff;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+}
+
+header p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #e2eaf2;
+}
+
+main {
+  max-width: 1100px;
+  margin: 20px auto 32px;
+  padding: 0 14px;
+}
+
+.simulator {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  margin-bottom: 22px;
+}
+
+.simulator h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.simulator-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f7f7f7;
+}
+
+.simulator-frame {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.simulator-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 860px;
+  height: 661px;
+  border: none;
+  background: #f7f7f7;
+  transform: scale(var(--simulator-scale, 1));
+  transform-origin: top left;
+}
+
+section {
+  background: var(--card);
+  padding: 22px 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+section h2 {
+  color: var(--primary);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 8px;
+  margin: 0 0 14px;
+  font-size: 19px;
+}
+
+section h3 {
+  color: var(--primary-sub);
+  margin: 18px 0 6px;
+  font-size: 17px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+ul {
+  margin: 6px 0 14px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+.formula {
+  background: var(--soft-bg);
+  padding: 14px 12px;
+  margin: 14px 0;
+  border-radius: 8px;
+  text-align: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 15px;
+}
+
+.point {
+  background: var(--soft-bg);
+  border-left: 4px solid var(--primary-sub);
+  padding: 12px 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+.point strong {
+  color: var(--primary);
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.red {
+  color: #d93838;
+  font-weight: bold;
+}
+
+.blue {
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.step {
+  padding: 12px 0;
+  border-bottom: 1px dashed #e3ebf2;
+}
+
+.step:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step h3 {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  background: #fff8e8;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-top: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px 14px 28px;
+  color: #777;
+  font-size: 13px;
+}
+
+@media (min-width: 768px) {
+  header {
+    padding: 30px 20px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  header p {
+    font-size: 14px;
+  }
+
+  main {
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+
+  .simulator {
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .simulator h2 {
+    font-size: 20px;
+  }
+
+  section {
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  section h2 {
+    font-size: 22px;
+  }
+
+  section h3 {
+    font-size: 18px;
+  }
+
+  .formula {
+    padding: 16px;
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ボード線図の学習教材</h1>
+  <p>周波数応答 \(G(j\omega)\) のゲイン線図と位相差線図を視覚的に確認</p>
+</header>
+
+<main>
+
+  <!-- シミュレーター -->
+  <div class="simulator">
+    <h2>ボード線図シミュレーター</h2>
+    <div class="simulator-scroll">
+      <div class="simulator-frame">
+        <iframe
+          src="3json.html"
+          title="ボード線図シミュレーター"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+    <div class="note">
+      スマホの縦画面で文字や操作部が小さく見づらい場合は、枠内を左右にスクロールするか、端末を横向きにして操作してください。
+    </div>
+  </div>
+
+  <!-- 教材の説明 -->
+  <section>
+    <h2>1. この教材について</h2>
+    <p>
+      ボード線図（Bode plot）とは、伝達関数 \(G(s)\) に \(s = j\omega\) を代入した周波数応答 \(G(j\omega)\) について、
+      横軸に角周波数 \(\omega\) の対数（\(\log_{10}\omega\)）をとり、
+      縦軸に<strong>ゲイン（デシベル値 \([\mathrm{dB}]\)）</strong>と<strong>位相差（角度 \([\mathrm{deg}]\)）</strong>を上下2段に描いたグラフです。
+    </p>
+    <p>
+      この教材では、積分要素・微分要素・1次遅れ要素・2次遅れ要素の伝達関数を切り替え、
+      各パラメータや表示倍率を変更しながらゲイン線図と位相差線図の傾きや変化の特徴を学習します。
+    </p>
+  </section>
+
+  <!-- 理論解説 -->
+  <section>
+    <h2>2. ゲイン線図と位相差線図の定義</h2>
+    <p>
+      ゲイン \(|G(j\omega)|\) をデシベル \([\mathrm{dB}]\) で表した値と、位相差 \(\angle G(j\omega)\) \([\mathrm{deg}]\) は次のように定義されます。
+    </p>
+
+    <div class="formula">
+      \[
+      g(\omega) = 20\log_{10}|G(j\omega)| \quad [\mathrm{dB}], \qquad
+      \theta(\omega) = \angle G(j\omega) \times \frac{180}{\pi} \quad [\mathrm{deg}]
+      \]
+    </div>
+
+    <div class="point">
+      <strong>積分要素 \(G(s)=\dfrac{1}{T_I s}\)：</strong>
+      ゲイン線図は \(-20\,\mathrm{dB/dec}\) の右下がりの直線となり、位相差は周波数によらず常に \(-90^\circ\) です。
+    </div>
+
+    <div class="point">
+      <strong>微分要素 \(G(s)=T_D s\)：</strong>
+      ゲイン線図は \(+20\,\mathrm{dB/dec}\) の右上がりの直線となり、位相差は周波数によらず常に \(+90^\circ\) です。
+    </div>
+
+    <div class="point">
+      <strong>1次遅れ要素 \(G(s)=\dfrac{K}{1+Ts}\)：</strong>
+      折れ点角周波数 \(\omega = \dfrac{1}{T}\) を境に高周波側でゲインが \(-20\,\mathrm{dB/dec}\) で減衰し、位相は \(0^\circ\) から \(-90^\circ\) へ変化します。
+    </div>
+
+    <div class="point">
+      <strong>2次遅れ要素：</strong>
+      高周波側でのゲイン減衰は \(-40\,\mathrm{dB/dec}\) となり、位相遅れは最大 \(-180^\circ\) まで大きくなります。
+    </div>
+  </section>
+
+  <!-- 使い方 -->
+  <section>
+    <h2>3. 使い方の説明</h2>
+    <p>
+      シミュレーターでは、伝達関数の種類やパラメータ、表示倍率を変更すると、
+      上段に<span class="red">赤色</span>の<strong>ゲイン線図 \([\mathrm{dB}]\)</strong>、
+      下段に<span class="blue">青色</span>の<strong>位相差線図 \([\mathrm{deg}]\)</strong>が描画されます。
+    </p>
+
+    <div class="step">
+      <h3>① 伝達関数を選択する</h3>
+      <p>
+        右上の数式ボタンをクリックして、積分要素・微分要素・1次遅れ要素・2次遅れ要素から伝達関数 \(G(s)\) を選択します。
+      </p>
+    </div>
+
+    <div class="step">
+      <h3>② パラメータ（\(T_I, T_D, T, K, T_2\)）を入力する</h3>
+      <p>
+        右下の入力欄に各定数の数値を入力します（空欄の場合は \(1\) として計算されます）。
+        \(K\) や時定数 \(T\) を変えたときにグラフが上下・左右にどう平行移動するか確認しましょう。
+      </p>
+    </div>
+
+    <div class="step">
+      <h3>③ 横軸・縦軸のスライダーで表示倍率を調整する</h3>
+      <p>
+        下部の「横軸倍率」「縦軸倍率」スライダーを動かすと、倍率に応じてグラフと軸目盛りが拡大・縮小します。
+        「表示倍率連動」ボタンを押すと連動中になり、横軸倍率のスライダーだけで縦横を同時に拡大・縮小できます。
+      </p>
+    </div>
+
+    <div class="step">
+      <h3>④ ゲイン線図と位相差線図の変化を確認する</h3>
+      <p>
+        角周波数 \(\omega\) の変化に対して、上段のゲイン \([\mathrm{dB}]\) の傾きや折れ点、下段の位相差 \([\mathrm{deg}]\) の推移を比較します。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ボード線図の学習教材
+</footer>
+
+<script>
+(function() {
+  const scrollBox = document.querySelector(".simulator-scroll");
+  const frame = document.querySelector(".simulator-frame");
+  const iframe = frame.querySelector("iframe");
+
+  const baseIframeWidth = 860;
+  const iframeHeight = 661;
+  const maxScale = 1.1;
+  const minMobileScale = 0.45;
+
+  function adjustSimulator() {
+    const availableWidth = scrollBox.clientWidth || frame.clientWidth;
+    const fitScale = availableWidth / baseIframeWidth;
+    const scale = Math.min(maxScale, Math.max(fitScale, minMobileScale));
+
+    const scaledWidth = baseIframeWidth * scale;
+    const scaledHeight = iframeHeight * scale;
+
+    frame.style.width = Math.max(availableWidth, scaledWidth) + "px";
+    frame.style.height = scaledHeight + "px";
+    iframe.style.setProperty("--simulator-scale", scale);
+  }
+
+  const resizeObserver = new ResizeObserver(adjustSimulator);
+  resizeObserver.observe(scrollBox);
+
+  window.addEventListener("resize", adjustSimulator);
+  window.addEventListener("load", adjustSimulator);
+
+  adjustSimulator();
+})();
+</script>
+</body>
+</html>
