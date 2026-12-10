@@ -3285,7 +3285,7 @@ memoriB=[];
 
 </script>
 <script id="csdraw" type="text/x-cindyscript">
-Ketinit();
+Ketinit(2);
 
 Setwindow([-5,8],[-5,8]);
 Setax(["a2","Re","e","Im","n","O","sw"],["dr,2"]);
@@ -3548,43 +3548,33 @@ Expr([10,-1],"e","G(s)=\frac{1}{(1+T_{1}*s)*(1+T_{2}*s)*(1+T_{3}*s)*(1+T_{4}*s)}
 
 
 if(razio==1,
-fillcircle([9.3,8.7],0.2,color->[1,0.5,0]);
+fillcircle([9.3,8.7],0.4,color->[1,0.5,0]);
 );
 
 if(razio==2,
-fillcircle([9.3,6.7],0.2,color->[1,0.5,0]);
+fillcircle([9.3,6.7],0.4,color->[1,0.5,0]);
 );
 
 if(razio==3,
-fillcircle([9.3,4.7],0.2,color->[1,0.5,0]);
+fillcircle([9.3,4.7],0.4,color->[1,0.5,0]);
 );
 
 if(razio==4,
-fillcircle([9.3,2.7],0.2,color->[1,0.5,0]);
+fillcircle([9.3,2.7],0.4,color->[1,0.5,0]);
 );
 
 if(razio==5,
-fillcircle([9.3,0.7],0.2,color->[1,0.5,0]);
+fillcircle([9.3,0.7],0.4,color->[1,0.5,0]);
 );
 
 if(razio==6,
-fillcircle([9.3,-1.2],0.2,color->[1,0.5,0]);
+fillcircle([9.3,-1.2],0.4,color->[1,0.5,0]);
 );
 
 Framedata("1",[[2,10.3],[8.3,12]],["nodisp"]);
 Shade(["fr1"],["Color=white"]);
 
 
-Letter([-2,11],"w","使用方法");
-Letter([-1,11],"w","1.");
-Letter([-1,10.5],"w","2.");
-Letter([-1,10],"w","3.");
-Letter([-1,9.5],"w","4.");
-Letter([-1,11],"e","数式を選択して伝達関数を変更する");
-Letter([-1,10.5],"e","T₁～T₄に数値を入力する");
-Letter([-1,10],"e","表示倍率とωmaxを設定する");
-Letter([-1,9.5],"e","ωのスライダーを動かし赤い点の移動と");
-Letter([-1,9],"e","ゲイン・位相差の変化を確認");
 
 Setketcindyjs(["Color=255,255,255"]);
 
@@ -3610,9 +3600,9 @@ var cdy = CindyJS({
   geometry: [
     {name: "NE", type: "Free", pos: [4.0, 4.0, 0.5], color: [1.0,1.0,1.0], labeled: false, size: 2.0, border:false },
     {name: "Text63", type: "EditableText", pos: [4.0, -1.2727272727272727, 0.36363636363636365], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 0.5, alpha: 0.8547008547008547, minwidth: 60, text: "1"},
-    {name: "C", type: "Free", pos: [4.0, -3.2, 0.4], color: [1.0, 0.0, 0.0], labeled: false, size: 11.0, border: true },
+    {name: "C", type: "Free", pos: [4.0, -3.191080024067834, 0.39888500300847923], color: [1.0, 0.0, 0.0], labeled: false, size: 11.0, border: true },
     {name: "SW", type: "Free", pos: [4.0, 4.0, -0.8], color: [1.0,1.0,1.0], labeled: false, size: 2.0, border:false },
-    {name: "AA", type: "Free", pos: [-3.552713678800501E-14, -2.804838774119153E-27, 4.0], color: [1.0, 0.0, 0.0], labeled: false, size: 3.0, border: true },
+    {name: "AA", type: "Free", pos: [-1.0582165604859174E-14, 2.759121688209401E-14, 4.0], color: [1.0, 0.0, 0.0], labeled: false, size: 3.0, border: true },
     {name: "D", type: "Free", pos: [4.0, -2.4, 0.4], color: [1.0, 0.0, 0.0], labeled: false, size: 11.0, border: true },
     {name: "Text60", type: "EditableText", pos: [4.0, -1.8181818181818181, 0.36363636363636365], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 0.5, alpha: 0.8547008547008547, minwidth: 60, text: "1"},
     {name: "Text61", type: "EditableText", pos: [4.0, -0.875, 0.25], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 1.0, 1.0], fillalpha: 0.5, alpha: 0.8547008547008547, minwidth: 60, text: "1"},
@@ -3626,10 +3616,10 @@ var cdy = CindyJS({
     {name: "Text49", type: "Button", pos: [4.0, 3.32, 0.4], color: [0.0, 0.0, 0.0], fillcolor: [1.0, 0.686, 0.686], fillalpha: 0.27272728085517883, script: "razio=1;", text: "　　　　　", textsize: 26.0}
   ],
   ports: [{
-    width: 1600,
-    height: 693,
+    width: 942,
+    height: 661,
     id: "CSCanvas",
-    transform: [{visibleRect: [-7.220775105488325, 11.958901691561564, 44.70389981038278, -10.53097313137511]}],
+    transform: [{visibleRect: [-5.598129014367354, 11.764184160627048, 24.97252334235176, -9.687197163992204]}],
     background: "rgb(255,255,255)"
   }],
   csconsole: false,
